@@ -1,14 +1,19 @@
 /* 1. MY BRAND: the values from my style tile */
 :root {
-  --brand-espresso: #3B2A1A;   /* navbar, footer, headings */
-  --brand-cream: #F7F1E8;      /* page background */
-  --brand-charcoal: #2B2B2B;   /* body text */
-  --brand-orange: #A4501E;     /* buttons */
+  --brand-espresso: #3B2A1A;
+  /* navbar, footer, headings */
+  --brand-cream: #F7F1E8;
+  /* page background */
+  --brand-charcoal: #2B2B2B;
+  /* body text */
+  --brand-orange: #A4501E;
+  /* buttons */
 
   --font-heading: "Playfair Display", Georgia, serif;
   --font-body: "Inter", Arial, sans-serif;
 
-  --brand-radius: 8px;         /* rounded corners */
+  --brand-radius: 8px;
+  /* rounded corners */
 }
 
 /* 2. BOOTSTRAP: use my brand */
@@ -26,7 +31,9 @@
 }
 
 /* 3. HEADINGS: my heading font */
-h1, h2, .navbar-brand {
+h1,
+h2,
+.navbar-brand {
   font-family: var(--font-heading);
 }
 
@@ -56,11 +63,13 @@ h1, h2, .navbar-brand {
 
 /* 6. SPACING: my spacing */
 .container {
-  --bs-gutter-x: 3rem;           /* page sides: 24 px each */
+  --bs-gutter-x: 3rem;
+  /* page sides: 24 px each */
 }
 
 .navbar {
-  --bs-navbar-padding-y: 1rem;   /* navbar: 16 px top and bottom */
+  --bs-navbar-padding-y: 1rem;
+  /* navbar: 16 px top and bottom */
 }
 
 /* 7. CARDS AND PHOTOS: white cards, same-shape photos */
@@ -108,8 +117,15 @@ h1, h2, .navbar-brand {
 
 /* 11. ON LOAD: the hero fades in and rises, once */
 @keyframes rise {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .fade-up {
@@ -118,13 +134,27 @@ h1, h2, .navbar-brand {
 
 /* 12. ON SCROLL: slide in from the side as you scroll */
 @keyframes from-left {
-  from { opacity: 0; transform: translateX(-120px); }
-  to   { opacity: 1; transform: translateX(0); }
+  from {
+    opacity: 0;
+    transform: translateX(-120px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 @keyframes from-right {
-  from { opacity: 0; transform: translateX(120px); }
-  to   { opacity: 1; transform: translateX(0); }
+  from {
+    opacity: 0;
+    transform: translateX(120px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 .slide-left {
@@ -162,13 +192,23 @@ main {
 }
 
 @keyframes enter-left {
-  from { transform: translateX(-100vw); }
-  to   { transform: translateX(0); }
+  from {
+    transform: translateX(-100vw);
+  }
+
+  to {
+    transform: translateX(0);
+  }
 }
 
 @keyframes enter-right {
-  from { transform: translateX(100vw); }
-  to   { transform: translateX(0); }
+  from {
+    transform: translateX(100vw);
+  }
+
+  to {
+    transform: translateX(0);
+  }
 }
 
 .scene-panel {
@@ -200,17 +240,32 @@ main {
 
 /* 14. LESS MOTION: for people who turn animations off */
 @media (prefers-reduced-motion: reduce) {
-  .fade-up, .slide-left, .slide-right,
-  .scene-panel, .scene-photo, .scene-text {
+
+  .fade-up,
+  .slide-left,
+  .slide-right,
+  .scene-panel,
+  .scene-photo,
+  .scene-text,
+  .tv::after {
     animation: none;
   }
 
-  .card, .card-img-top {
+  .card,
+  .card-img-top,
+  .flip-inner {
     transition: none;
   }
 
-  .scene { height: auto; }
-  .scene-box { position: relative; height: auto; padding: 96px 24px; }
+  .scene {
+    height: auto;
+  }
+
+  .scene-box {
+    position: relative;
+    height: auto;
+    padding: 96px 24px;
+  }
 }
 
 /* 15. LIBRARIES: lightbox photos and the drinks menu */
@@ -282,7 +337,7 @@ main {
 
 .flip-back {
   background: var(--brand-orange);
-  transform: rotateY(180deg);
+  transform: rotateX(180deg);
 }
 
 .flip-front img {
@@ -293,13 +348,7 @@ main {
 }
 
 .flip.flipped .flip-inner {
-  transform: rotateY(180deg);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .flip-inner {
-    transition: none;
-  }
+  transform: rotateX(180deg);
 }
 
 /* 19. 3D MODEL: the box the cup is drawn in */
@@ -326,7 +375,7 @@ model-viewer {
   z-index: 2;
   pointer-events: none;
   background:
-    repeating-linear-gradient(transparent 0 2px, rgba(0, 0, 0, 0.25) 2px 3px),
+    repeating-linear-gradient(transparent 0 4px, rgba(0, 0, 0, 0.25) 4px 6px),
     radial-gradient(transparent 60%, rgba(0, 0, 0, 0.6));
 }
 
@@ -339,18 +388,14 @@ model-viewer {
   height: 30%;
   z-index: 3;
   pointer-events: none;
-  background: linear-gradient(transparent,
-    rgba(0, 0, 0, 0.3) 45%, rgba(255, 255, 255, 0.3) 55%, transparent);
-  animation: tv-roll 7s linear infinite;
+  background: repeating-linear-gradient(transparent 0 4px,
+      rgba(0, 0, 0, 0.6) 4px, rgba(255, 255, 255, 0.6) 55%, transparent);
+  animation: tv-roll 2s linear infinite;
 }
 
 @keyframes tv-roll {
-  to { transform: translateY(440%); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tv::after {
-    animation: none;
+  to {
+    transform: translateY(440%);
   }
 }
 
@@ -367,10 +412,21 @@ model-viewer {
 }
 
 @keyframes grain {
-  0%   { transform: translate(0, 0); }
-  25%  { transform: translate(-5%, 3%); }
-  50%  { transform: translate(4%, -6%); }
-  75%  { transform: translate(-3%, -2%); }
+  0% {
+    transform: translate(0, 0);
+  }
+
+  25% {
+    transform: translate(-5%, 3%);
+  }
+
+  50% {
+    transform: translate(4%, -6%);
+  }
+
+  75% {
+    transform: translate(-3%, -2%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -381,19 +437,29 @@ model-viewer {
 
 /* 22. CURSOR LABEL: a word that follows the mouse */
 .cursor-label {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 1500;
-  color: white;
-  font-weight: 700;
-  text-transform: uppercase;
-  mix-blend-mode: difference;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.2s;
+position: fixed;
+top: 0;
+left: 0;
+z-index: 1500;
+color: white;
+font-weight: 700;
+text-transform: uppercase;
+pointer-events: none;
+opacity: 0;
+transition: opacity 0.2s;
+}
+.cursor-label.show {
+opacity: 1;
 }
 
-.cursor-label.show {
-  opacity: 1;
+.hotspot {
+padding: 4px 10px;
+border: 0;
+border-radius: 999px;
+background: var(--brand-espresso);
+color: white;
+font-size: 0.875rem;
+}
+.hotspot:not([data-visible]) {
+opacity: 0;
 }

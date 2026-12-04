@@ -129,16 +129,24 @@ if (reduceMotion) {
   });
 }
 
+// CUP COLOURS: each button paints the cup
+const cupModel = document.querySelector("#cup");
+const cupButtons = document.querySelectorAll("[data-cup]");
+cupButtons.forEach(function (button) {
+  button.addEventListener("click", function () {
+    const cup = cupModel.model.getMaterialByName("Cup");
+    cup.pbrMetallicRoughness.setBaseColorFactor(button.dataset.cup);
+  });
+});
+
 // CURSOR LABEL: a word follows the mouse over the gallery photos
 const label = document.querySelector(".cursor-label");
 const hasMouse = window.matchMedia("(hover: hover)").matches;
-
 if (label && hasMouse) {
   document.addEventListener("mousemove", function (event) {
-    label.style.left = event.clientX + 16 + "px";
-    label.style.top = event.clientY + 16 + "px";
+    label.style.left = event.clientX + 0 + "px";
+    label.style.top = event.clientY + 0 + "px";
   });
-
   // PHOTOS: show the label over the gallery photos
   const photos = document.querySelectorAll(".glightbox");
   photos.forEach(function (photo) {
@@ -150,6 +158,8 @@ if (label && hasMouse) {
     });
   });
 }
+
+
 
 // WATER: ripples follow the mouse (jQuery Ripples library)
 if (document.querySelector(".water") && !reduceMotion) {
