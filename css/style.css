@@ -86,3 +86,314 @@ h1, h2, .navbar-brand {
   --bs-accordion-active-bg: white;
   --bs-accordion-active-color: var(--brand-espresso);
 }
+
+/* 10. HOVER: cards lift, photos zoom */
+.card {
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.card-img-top {
+  transition: transform 0.4s ease;
+}
+
+.card:hover .card-img-top {
+  transform: scale(1.05);
+}
+
+/* 11. ON LOAD: the hero fades in and rises, once */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up {
+  animation: rise 0.8s ease-out both;
+}
+
+/* 12. ON SCROLL: slide in from the side as you scroll */
+@keyframes from-left {
+  from { opacity: 0; transform: translateX(-120px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes from-right {
+  from { opacity: 0; transform: translateX(120px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.slide-left {
+  animation: from-left linear both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 100%;
+}
+
+.slide-right {
+  animation: from-right linear both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 100%;
+}
+
+main {
+  overflow-x: clip;
+}
+
+/* 13. SCENE: the page waits while things slide in */
+.scene {
+  height: 300vh;
+  view-timeline-name: --scene;
+}
+
+.scene-box {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+@keyframes enter-left {
+  from { transform: translateX(-100vw); }
+  to   { transform: translateX(0); }
+}
+
+@keyframes enter-right {
+  from { transform: translateX(100vw); }
+  to   { transform: translateX(0); }
+}
+
+.scene-panel {
+  position: absolute;
+  inset: 0;
+  background: var(--brand-espresso);
+  animation: enter-left linear both;
+  animation-timeline: --scene;
+  animation-range: contain 0% contain 30%;
+}
+
+.scene-photo {
+  position: relative;
+  width: min(60vw, 320px);
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 50%;
+  animation: enter-left linear both;
+  animation-timeline: --scene;
+  animation-range: contain 30% contain 60%;
+}
+
+.scene-text {
+  position: relative;
+  animation: enter-right linear both;
+  animation-timeline: --scene;
+  animation-range: contain 55% contain 85%;
+}
+
+/* 14. LESS MOTION: for people who turn animations off */
+@media (prefers-reduced-motion: reduce) {
+  .fade-up, .slide-left, .slide-right,
+  .scene-panel, .scene-photo, .scene-text {
+    animation: none;
+  }
+
+  .card, .card-img-top {
+    transition: none;
+  }
+
+  .scene { height: auto; }
+  .scene-box { position: relative; height: auto; padding: 96px 24px; }
+}
+
+/* 15. LIBRARIES: lightbox photos and the drinks menu */
+.glightbox {
+  cursor: zoom-in;
+}
+
+.sort.asc::after {
+  content: " ↑";
+}
+
+.sort.desc::after {
+  content: " ↓";
+}
+
+.dropdown-menu {
+  --bs-dropdown-link-active-bg: var(--brand-orange);
+}
+
+/* 16. WATER: the night photo that the ripples move */
+.water {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  background: url("../images/night.jpg") center / cover;
+}
+
+/* 17. EFFECTS: the typed words and their cursor in my orange */
+#typing,
+.typed-cursor {
+  color: var(--brand-orange);
+}
+
+/* 18. FLIP CARDS: click to turn a card over */
+.flip {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  border: 0;
+  background: none;
+  perspective: 1000px;
+}
+
+.flip-inner {
+  position: relative;
+  display: block;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s;
+}
+
+.flip-front,
+.flip-back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--brand-radius);
+  color: white;
+  backface-visibility: hidden;
+}
+
+.flip-front {
+  background: var(--brand-espresso);
+}
+
+.flip-back {
+  background: var(--brand-orange);
+  transform: rotateY(180deg);
+}
+
+.flip-front img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--brand-radius);
+}
+
+.flip.flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-inner {
+    transition: none;
+  }
+}
+
+/* 19. 3D MODEL: the box the cup is drawn in */
+model-viewer {
+  width: 100%;
+  height: 400px;
+  background: white;
+  border-radius: var(--brand-radius);
+}
+
+/* 20. OLD TV: a screen around the video */
+.tv {
+  position: relative;
+  overflow: hidden;
+  border: 12px solid var(--brand-espresso);
+  border-radius: 24px;
+  background: black;
+}
+
+.tv::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(transparent 0 2px, rgba(0, 0, 0, 0.25) 2px 3px),
+    radial-gradient(transparent 60%, rgba(0, 0, 0, 0.6));
+}
+
+.tv::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: 0;
+  width: 100%;
+  height: 30%;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(transparent,
+    rgba(0, 0, 0, 0.3) 45%, rgba(255, 255, 255, 0.3) 55%, transparent);
+  animation: tv-roll 7s linear infinite;
+}
+
+@keyframes tv-roll {
+  to { transform: translateY(440%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tv::after {
+    animation: none;
+  }
+}
+
+/* 21. FILM GRAIN: old-film noise on the TV screen */
+.tv .ratio::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  z-index: 1;
+  pointer-events: none;
+  background-image: url("../images/grain.svg");
+  opacity: 0.2;
+  animation: grain 0.4s steps(1) infinite;
+}
+
+@keyframes grain {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-5%, 3%); }
+  50%  { transform: translate(4%, -6%); }
+  75%  { transform: translate(-3%, -2%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tv .ratio::after {
+    animation: none;
+  }
+}
+
+/* 22. CURSOR LABEL: a word that follows the mouse */
+.cursor-label {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1500;
+  color: white;
+  font-weight: 700;
+  text-transform: uppercase;
+  mix-blend-mode: difference;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.cursor-label.show {
+  opacity: 1;
+}

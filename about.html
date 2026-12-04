@@ -12,6 +12,8 @@
   <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/glightbox@3.3.1/dist/css/glightbox.min.css"
+        rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
 </head>
 <body>
@@ -87,37 +89,47 @@
 
     <!-- 3c. GALLERY: a nested grid (a row inside a column) -->
     <div class="row g-3 mb-5">
-      <div class="col-12 col-md-6">
-        <div class="ratio ratio-1x1">
-          <img src="images/shopfront.jpg" class="object-fit-cover rounded"
-               alt="Kopi Kampung shopfront" loading="lazy">
-        </div>
+      <div class="col-12 col-md-6 slide-left">
+        <a href="images/shopfront.jpg" class="glightbox d-block" data-gallery="shop">
+          <div class="ratio ratio-1x1">
+            <img src="images/shopfront.jpg" class="object-fit-cover rounded"
+                 alt="Kopi Kampung shopfront" loading="lazy">
+          </div>
+        </a>
       </div>
-      <div class="col-12 col-md-6">
+      <div class="col-12 col-md-6 slide-right">
         <div class="row g-3">
           <div class="col-6">
-            <div class="ratio ratio-1x1">
-              <img src="images/kopi.jpg" class="object-fit-cover rounded"
-                   alt="Kopi on a marble table" loading="lazy">
-            </div>
+            <a href="images/kopi.jpg" class="glightbox d-block" data-gallery="shop">
+              <div class="ratio ratio-1x1">
+                <img src="images/kopi.jpg" class="object-fit-cover rounded"
+                     alt="Kopi on a marble table" loading="lazy">
+              </div>
+            </a>
           </div>
           <div class="col-6">
-            <div class="ratio ratio-1x1">
-              <img src="images/kaya-toast.jpg" class="object-fit-cover rounded"
-                   alt="Kaya toast with butter" loading="lazy">
-            </div>
+            <a href="images/kaya-toast.jpg" class="glightbox d-block" data-gallery="shop">
+              <div class="ratio ratio-1x1">
+                <img src="images/kaya-toast.jpg" class="object-fit-cover rounded"
+                     alt="Kaya toast with butter" loading="lazy">
+              </div>
+            </a>
           </div>
           <div class="col-6">
-            <div class="ratio ratio-1x1">
-              <img src="images/tiles.jpg" class="object-fit-cover rounded"
-                   alt="Old patterned floor tiles" loading="lazy">
-            </div>
+            <a href="images/tiles.jpg" class="glightbox d-block" data-gallery="shop">
+              <div class="ratio ratio-1x1">
+                <img src="images/tiles.jpg" class="object-fit-cover rounded"
+                     alt="Old patterned floor tiles" loading="lazy">
+              </div>
+            </a>
           </div>
           <div class="col-6">
-            <div class="ratio ratio-1x1">
-              <img src="images/counter.jpg" class="object-fit-cover rounded"
-                   alt="Front counter with biscuit jars" loading="lazy">
-            </div>
+            <a href="images/counter.jpg" class="glightbox d-block" data-gallery="shop">
+              <div class="ratio ratio-1x1">
+                <img src="images/counter.jpg" class="object-fit-cover rounded"
+                     alt="Front counter with biscuit jars" loading="lazy">
+              </div>
+            </a>
           </div>
         </div>
       </div>
@@ -125,24 +137,83 @@
 
     <!-- 3d. VIDEO: keeps 16:9 on every screen -->
     <div class="row g-4 g-lg-5 align-items-center">
-      <div class="col-12 col-lg-7">
-        <div class="ratio ratio-16x9">
-          <iframe src="https://www.youtube.com/embed/bKWklndaqCs"
-                  title="Video: Make Ipoh White Coffee At Home"
-                  loading="lazy"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media;
-                         gyroscope; picture-in-picture; web-share"
-                  referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <div class="col-12 col-lg-7 slide-left">
+        <div class="tv">
+          <div class="ratio ratio-16x9">
+            <iframe src="https://www.youtube.com/embed/bKWklndaqCs"
+                    title="Video: Make Ipoh White Coffee At Home"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media;
+                           gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
         </div>
       </div>
-      <div class="col-12 col-lg-5">
+      <div class="col-12 col-lg-5 slide-right">
         <h2 class="h3">How Ipoh white coffee is made</h2>
         <p>A short recipe video by The Ipoh Guide on YouTube shows how white coffee is brewed and pulled.</p>
         <a href="contact.html" class="btn btn-primary">Visit us in Ipoh</a>
       </div>
     </div>
 
+    <!-- 3e. FLIP CARDS: click a card to turn it over -->
+    <div class="row mt-5 mb-4">
+      <div class="col-12 col-lg-8 offset-lg-2 text-center">
+        <h2 class="h3">Three things to try</h2>
+        <p class="text-body-secondary mb-0">Click a card to turn it over.</p>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- CARDS: one column per card -->
+      <div class="col-12 col-md-4">
+        <button type="button" class="flip">
+          <span class="flip-inner">
+            <span class="flip-front">
+              <img src="images/kopi.jpg" alt="White coffee in a cup">
+              <span class="fs-5 fw-bold">White coffee</span>
+            </span>
+            <span class="flip-back">
+              <span class="fs-5 fw-bold">White coffee</span>
+              Beans roasted with margarine over charcoal, served with condensed milk.
+            </span>
+          </span>
+        </button>
+      </div>
+      <div class="col-12 col-md-4">
+        <button type="button" class="flip">
+          <span class="flip-inner">
+            <span class="flip-front">
+              <img src="images/kaya-toast.jpg" alt="Kaya toast with butter">
+              <span class="fs-5 fw-bold">Kaya toast</span>
+            </span>
+            <span class="flip-back">
+              <span class="fs-5 fw-bold">Kaya toast</span>
+              Charcoal-toasted bread with butter and our own coconut jam.
+            </span>
+          </span>
+        </button>
+      </div>
+      <div class="col-12 col-md-4">
+        <button type="button" class="flip">
+          <span class="flip-inner">
+            <span class="flip-front">
+              <img src="images/roaster.jpg" alt="Beans in the charcoal roaster">
+              <span class="fs-5 fw-bold">The roaster</span>
+            </span>
+            <span class="flip-back">
+              <span class="fs-5 fw-bold">The roaster</span>
+              Every morning at 6 am the beans turn over charcoal for about 40 minutes.
+            </span>
+          </span>
+        </button>
+      </div>
+    </div>
+
   </main>
+
+  <!-- CURSOR LABEL: follows the mouse over the gallery photos -->
+  <p class="cursor-label" aria-hidden="true">View</p>
 
   <!-- 4. FOOTER -->
   <footer class="bg-dark text-white py-4">
@@ -152,6 +223,7 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/glightbox@3.3.1/dist/js/glightbox.min.js"></script>
   <script src="js/script.js"></script>
 </body>
 </html>
